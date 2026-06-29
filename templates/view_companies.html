@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Companies</title>
+</head>
+<body>
+
+<h1>Registered Companies</h1>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Company Name</th>
+    <th>Role</th>
+    <th>Package</th>
+    <th>Action</th>
+    <th>Edit</th>
+    <th>Delete</th>
+</tr>
+
+{% for company in companies %}
+
+<tr>
+    <td>{{ company[0] }}</td>
+    <td>{{ company[1] }}</td>
+    <td>{{ company[2] }}</td>
+    <td>{{ company[3] }}</td>
+
+    <td>
+    <a href="/edit_company/{{ company[0] }}"
+       class="btn btn-warning btn-sm">
+       Edit
+    </a>
+</td>
+
+<td>
+    <a href="/delete_company/{{ company[0] }}"
+   onclick="return confirm('Delete Company?')"
+   class="btn btn-danger btn-sm">
+   Delete
+</a>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/companies">
+    <button>Add Company</button>
+</a>
+
+<a href="/dashboard">
+    <button>Dashboard</button>
+</a>
+
+</body>
+</html>

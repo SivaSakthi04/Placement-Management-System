@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Drives</title>
+</head>
+<body>
+
+<h1>Placement Drives</h1>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Company</th>
+    <th>Date</th>
+    <th>Eligibility</th>
+    <th>Action</th>
+</tr>
+
+{% for drive in drives %}
+
+<tr>
+    <td>{{ drive[0] }}</td>
+    <td>{{ drive[1] }}</td>
+    <td>{{ drive[2] }}</td>
+    <td>{{ drive[3] }}</td>
+
+    <td>
+        <a href="/delete_drive/{{ drive[0] }}">
+            <button>Delete</button>
+        </a>
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/drives">
+    <button>Add Drive</button>
+</a>
+
+<a href="/dashboard">
+    <button>Dashboard</button>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Management Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h1 class="text-center text-primary fw-bold">
+        Placement Management Dashboard
+    </h1>
+
+    <p class="text-center text-muted fs-5">
+        Welcome Admin
+    </p>
+
+    <div class="text-end mb-3">
+        <strong>Date:</strong> {{ current_date }}
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-primary">
+                <div class="card-body text-center">
+                    <h1 class="text-primary">{{ total_students }}</h1>
+                    <h5>Total Students</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-success">
+                <div class="card-body text-center">
+                    <h1 class="text-success">{{ total_companies }}</h1>
+                    <h5>Total Companies</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-warning">
+                <div class="card-body text-center">
+                    <h1 class="text-warning">{{ total_drives }}</h1>
+                    <h5>Total Drives</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-danger">
+                <div class="card-body text-center">
+                    <h1 class="text-danger">{{ placed_students }}</h1>
+                    <h5>Placed Students</h5>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="alert alert-info text-center">
+        <h5>
+            Placement Percentage:
+            <strong>{{ placement_percentage }}%</strong>
+        </h5>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    System Status
+                </div>
+
+                <div class="card-body">
+                    <p>✅ Student Module : Active</p>
+                    <p>✅ Company Module : Active</p>
+                    <p>✅ Drive Module : Active</p>
+                    <p>✅ Placement Module : Active</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    Quick Actions
+                </div>
+
+                <div class="card-body text-center">
+
+                    <a href="/students" class="btn btn-primary m-1">View Students</a>
+
+                    <a href="/register" class="btn btn-success m-1">Add Student</a>
+
+                    <a href="/companies" class="btn btn-warning m-1">Add Company</a>
+
+                    <a href="/view_companies" class="btn btn-info m-1">View Companies</a>
+
+                    <a href="/drives" class="btn btn-secondary m-1">Add Drive</a>
+
+                    <a href="/view_drives" class="btn btn-dark m-1">View Drives</a>
+
+                    <a href="/eligible_students" class="btn btn-success m-1">
+                        Eligible Students
+                    </a>
+
+                    <a href="/placed_students" class="btn btn-outline-success m-1">
+                        Placed Students
+                    </a>
+
+                    <a href="/report" class="btn btn-info m-1">
+                        Reports
+                    </a>
+
+                    <a href="/" class="btn btn-outline-primary m-1">
+                        Home
+                    </a>
+
+                    <a href="/logout" class="btn btn-danger m-1">
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-3">
+
+    <div class="card-header bg-warning text-dark">
+        Student Status Summary
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <div class="alert alert-success text-center">
+                    <h5>Placed Students</h5>
+                    <h3>{{ placed_students }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="alert alert-primary text-center">
+                    <h5>In Progress</h5>
+                    <h3>{{ in_progress_students }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="alert alert-danger text-center">
+                    <h5>Not Placed</h5>
+                    <h3>{{ not_placed_students }}</h3>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <div class="card mt-4 shadow">
+
+        <div class="card-header bg-info text-white">
+            Department Wise Students
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+
+                <tr>
+                    <th>Department</th>
+                    <th>Total Students</th>
+                </tr>
+
+                {% for dept in department_data %}
+
+                <tr>
+                    <td>{{ dept[0] }}</td>
+                    <td>{{ dept[1] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-3">
+
+        <div class="card-header bg-dark text-white">
+            Project Information
+        </div>
+
+        <div class="card-body">
+            <p><strong>Project :</strong> Placement Management System</p>
+            <p><strong>Technology :</strong> Python Flask + SQLite</p>
+            <p><strong>Version :</strong> Final Project v1.0</p>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+
+        <hr>
+
+        <p class="text-muted">
+            Placement Management System © 2026
+        </p>
+
+        <p class="text-muted">
+            Developed By Sivasakthi M
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
